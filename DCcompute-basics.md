@@ -8,7 +8,7 @@ Also critical in using DCompute is the notion of address spaced pointers. these 
 
  Global is just what you think it is. It is available to all tasks on the device, and is the only address space that the host (i.e. cpu) can both read and write. 
 
-Shared is memory that is local to a group of threads/work items. Threads (or work items is OpenCL speak) are the unit if execution.
+Shared is memory that is local to a group of threads/work items. Threads (or work items in OpenCL speak) are the unit if execution.
 
 Constant memory is memory that is writeable by the host but read only by the device and is kind of like read only pages but is has some spacial chaching properties.
 
