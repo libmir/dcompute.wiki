@@ -20,7 +20,8 @@ About the simplest kernel you can have is shown below (note that @kernel functio
 
 ```d
 @compute module mykernels;
-
+import dcompute.attributes;
+import dcompute.types.pointer;
 @kernel void mykernel(GlobalPointer!float a,GlobalPointer!float b, float c)
 {
     *a = *b + c;
