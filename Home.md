@@ -4,7 +4,7 @@ DCompute is a library that together with a modified ldc is able to make D compil
 
 Dcompute is split into three sections, a driver, a standard library and a set of prewritten kernels.
 
-The driver is intended to abstract the (rather unwieldy) compute API of CUDA and OpenCL. But you can still pull all the leaves yourself if you feel the need.
+The driver is intended to abstract the (rather unwieldy) compute API of CUDA and OpenCL. But you can still pull all the leavers yourself if you feel the need.
 
 The standard library contains the set of primitive operations exposed by the compute environment as well as other common operations.
 
