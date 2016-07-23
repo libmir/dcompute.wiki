@@ -16,6 +16,8 @@ Private memory is local to a thread and contains its registers and stack.
 
 Generic is not really an address space but a Generic pointer can point anywhere in the other address spaces and is useful if you are writing library routines that don't know ahead of time where the pointer will point to. You could of course just template the address space...
 
+For more information on this concept just search for documentation on OpenCL and\/or CUDA.
+
 About the simplest kernel you can have is shown below (note that @kernel function MUST return void or you'll get errors)
 
 ```d
