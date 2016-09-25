@@ -27,7 +27,7 @@ group, (thats SharedDimension) rather it is the number of groups along e.g
 the x, dimension. Similarly GroupIndex is how many units of the SharedDimension along
 the x dimension.
 
-extending the previous minimal example to add a constant to an array and assign it to another. (We could have also used `GlobalIndex.linear`).
+Extending the previous example to add a constant to an array and assign it to another. (We could have also used `GlobalIndex.linear`). We have:
 
 ```d
 @compute module mykernels;
@@ -41,3 +41,5 @@ alias gf = GlobalPointer!float;
     a[i] = b[i] + c;
 }
 ```  
+
+With the same commend line as before.
