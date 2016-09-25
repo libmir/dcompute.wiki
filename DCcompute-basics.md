@@ -8,13 +8,13 @@ Also critical in using DCompute is the notion of address spaced pointers. these 
 
  Global is just what you think it is. It is available to all tasks on the device, and is the only address space that the host (i.e. cpu) can both read and write. 
 
-Shared is memory that is local to a group of threads/work items. Threads (or work items in OpenCL speak) are the unit if execution.
+Shared is memory that is local to a group of threads/work items. Threads (or work items in OpenCL speak) are the unit of execution.
 
 Constant memory is memory that is writeable by the host but read only by the device and is kind of like read only pages but is has some spacial chaching properties.
 
 Private memory is local to a thread and contains its registers and stack. 
 
-Generic is not really an address space but a Generic pointer can point anywhere in the other address spaces and is useful if you are writing library routines that don't know ahead of time where the pointer will point to. You could of course just template the address space...
+Generic is not really an address space but a Generic pointer can point anywhere in the other address spaces and is useful if you are writing library routines that don't know ahead of time where the pointer will point to. You could of course just template the address space.
 
 For more information on this concept just search for documentation on OpenCL and/or CUDA.
 
@@ -31,3 +31,5 @@ import dcompute.types.pointer;
 ```
 
 Its not a very useful kernel because it only assigns to the first element of `a`.
+
+Compile with `ldc -mdcompute-targets=ocl-210,cuda-350 -oq` to target OpenCL 2.1 and CUDA SM 3.5. 
