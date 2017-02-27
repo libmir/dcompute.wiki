@@ -30,8 +30,8 @@ the x dimension.
 Extending the previous example to add a constant to an array and assign it to another. (We could have also used `GlobalIndex.linear`). We have:
 
 ```d
-@compute module mykernels;
-import dcompute.attributes;
+@compute(CompileFor.deviceOnly) module mykernels;
+import ldc.attributes;
 import dcompute.types.pointer;
 import dcompute.std.index;
 alias gf = GlobalPointer!float;
