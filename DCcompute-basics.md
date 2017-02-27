@@ -1,10 +1,10 @@
 At the heart of DCompute is are the special attributes `@compute` and `@kernel` from the module `dcompute.attributes`
 
-`@compute` tell the d compiler that this module should be built to target GPUs and as such there should be no direct dependencies on `@compute` code form normal non-`@compute` otherwise you'll get errors (linker at the moment, but hopefully they will become compile errors soon).
+`@compute` tell the d compiler that this module should be built to target GPUs. `@compute` takes a single parameter that Indicate wether to target only GPUs (`@compute(CompileFor.deviceOnly)`) or to target host as well (`@compute(CompileFor.hostAndDevice)`).
 
 `@kernel` specifies that the attached function should be an entry point for the GPU, i.e. you can tell the driver to execute this function on the GPU, whereas you can't for functions that aren't marked `@kernel`.
 
-Also critical in using DCompute is the notion of address spaced pointers. these are available from the module `dcompute.types.pointer` in the form of the magic template `Pointer!(uint addrspace,T)` which is a pointer to a `T` that resides in the address space `addrspace`. there are 5 address spaces Global, Shared, Constant, Private and Generic.
+Also critical in using DCompute is the notion of address spaced pointers. These are available from the module `ldc.dcomputetypes` in the form of the magic template `Pointer!(uint addrspace,T)` which is a pointer to a `T` that resides in the address space `addrspace`. there are 5 address spaces Global, Shared, Constant, Private and Generic.
 
  Global is just what you think it is. It is available to all tasks on the device, and is the only address space that the host (i.e. cpu) can both read and write. 
 
@@ -21,9 +21,9 @@ For more information on this concept just search for documentation on OpenCL and
 About the simplest kernel you can have is shown below (note that @kernel function MUST return void or you'll get errors)
 
 ```d
-@compute module mykernels;
-import dcompute.attributes;
-import dcompute.types.pointer;
+@compute(CompileFor.deviceOnly) module mykernels;
+import ldc.attributes;
+import ldc.dcomputetypes;
 @kernel void mykernel(GlobalPointer!float a,GlobalPointer!float b, float c)
 {
     *a = *b + c;
